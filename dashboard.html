@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard — Stackly PMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#0d0d0d;overflow-x:hidden;}
+.dash-wrap{display:grid;grid-template-columns:256px 1fr;min-height:100vh;}
+/* Sidebar */
+.sidebar{background:#0a0a0a;border-right:1px solid var(--clr-border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;width:256px;z-index:200;transition:transform var(--t) var(--ease);}
+.sb-logo{padding:22px 22px 16px;border-bottom:1px solid var(--clr-border);}
+.sb-user{display:flex;align-items:center;gap:11px;padding:18px 22px;border-bottom:1px solid var(--clr-border);}
+.sb-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--clr-accent),#8b0000);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.9rem;flex-shrink:0;}
+.sb-uname{font-size:0.85rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-urole{font-size:0.68rem;color:var(--clr-muted);}
+.sb-rbadge{display:inline-block;background:rgba(192,57,43,0.18);color:var(--clr-accent3);font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:50px;margin-top:3px;}
+.sb-nav{flex:1;padding:14px 0;overflow-y:auto;}
+.sb-sec{font-size:0.6rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.2);padding:12px 22px 4px;}
+.sb-link{display:flex;align-items:center;gap:11px;padding:10px 22px;color:rgba(255,255,255,0.5);font-size:0.855rem;font-weight:500;cursor:pointer;border-left:2px solid transparent;transition:all var(--t) var(--ease);text-decoration:none;}
+.sb-link:hover{color:#fff;background:rgba(255,255,255,0.04);}
+.sb-link.active{color:var(--clr-accent3);border-left-color:var(--clr-accent);background:rgba(192,57,43,0.07);}
+.sb-link i{width:15px;text-align:center;font-size:0.88rem;}
+.sb-badge{margin-left:auto;background:var(--clr-accent);color:#fff;font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:50px;}
+.sb-foot{padding:14px 22px;border-top:1px solid var(--clr-border);display:flex;flex-direction:column;gap:4px;}
+.sb-foot a{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--radius-sm);color:rgba(255,255,255,0.45);font-size:0.83rem;transition:all var(--t) var(--ease);text-decoration:none;}
+.sb-foot a:hover{background:rgba(255,255,255,0.05);color:#fff;}
+/* Main */
+.main{margin-left:256px;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:#0d0d0d;border-bottom:1px solid var(--clr-border);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:100;}
+.tb-left{display:flex;align-items:center;gap:14px;}
+.tb-title{font-family:var(--font-head);font-size:1.2rem;color:#fff;}
+.tb-title em{color:var(--clr-accent2);font-style:normal;}
+.tb-actions{display:flex;align-items:center;gap:10px;}
+.tb-icon{width:36px;height:36px;border-radius:var(--radius-sm);border:1px solid var(--clr-border);background:transparent;display:flex;align-items:center;justify-content:center;color:var(--clr-muted);cursor:pointer;transition:all var(--t) var(--ease);position:relative;}
+.tb-icon:hover{border-color:var(--clr-accent2);color:var(--clr-accent2);}
+.tb-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--clr-accent);border:2px solid #0d0d0d;}
+.dash-ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:6px;}
+.dash-ham span{display:block;width:19px;height:2px;background:#fff;border-radius:2px;transition:transform var(--t) var(--ease),opacity var(--t) var(--ease);}
+.dash-ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.dash-ham.open span:nth-child(2){opacity:0;}
+.dash-ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.content{flex:1;padding:26px 28px;}
+.greeting{margin-bottom:26px;}
+.greeting h2{font-family:var(--font-head);font-size:1.45rem;color:#fff;margin-bottom:3px;}
+.greeting p{font-size:0.875rem;color:var(--clr-muted);}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px;}
+.kpi{background:var(--clr-card);border-radius:var(--radius-xl);padding:22px;border:1px solid var(--clr-border);transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),border-color var(--t) var(--ease);}
+.kpi:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(192,57,43,0.2);}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.kpi-icon{width:42px;height:42px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.05rem;}
+.kpi-chg{font-size:0.72rem;font-weight:600;display:flex;align-items:center;gap:3px;}
+.kpi-chg.up{color:var(--clr-teal);}
+.kpi-val{font-family:var(--font-head);font-size:1.9rem;font-weight:700;color:#fff;line-height:1;margin-bottom:3px;}
+.kpi-lbl{font-size:0.72rem;color:var(--clr-muted);text-transform:uppercase;letter-spacing:0.1em;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px;}
+.dc{background:var(--clr-card);border-radius:var(--radius-xl);padding:22px;border:1px solid var(--clr-border);}
+.dc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.dc-title{font-family:var(--font-head);font-size:0.98rem;color:#fff;}
+.dc-link{font-size:0.76rem;color:var(--clr-accent2);transition:color var(--t) var(--ease);text-decoration:none;}.dc-link:hover{color:var(--clr-accent3);}
+.chart-wrap{display:flex;align-items:flex-end;gap:6px;height:110px;margin-bottom:10px;}
+.cb{flex:1;border-radius:3px 3px 0 0;animation:cbGrow 1.2s ease backwards;}
+@keyframes cbGrow{from{height:0!important}}
+.enq-item{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--clr-border);}
+.enq-item:last-child{border-bottom:none;padding-bottom:0;}
+.enq-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:0.82rem;flex-shrink:0;}
+.enq-name{font-size:0.84rem;font-weight:600;color:#fff;}
+.enq-prop{font-size:0.73rem;color:var(--clr-muted);}
+.enq-time{font-size:0.7rem;color:var(--clr-muted);margin-left:auto;white-space:nowrap;}
+.prop-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--clr-border);}
+.prop-row:last-child{border-bottom:none;padding-bottom:0;}
+.pr-thumb{width:44px;height:38px;border-radius:var(--radius-sm);background:linear-gradient(135deg,#1a0a0a,#141414);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:0.95rem;flex-shrink:0;}
+.pr-name{font-size:0.83rem;font-weight:600;color:#fff;}
+.pr-meta{font-size:0.72rem;color:var(--clr-muted);}
+.pr-price{font-family:var(--font-head);font-size:0.88rem;color:var(--clr-accent2);font-weight:700;margin-left:auto;white-space:nowrap;}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:150;}
+@media(max-width:1024px){
+  .dash-wrap{grid-template-columns:1fr;}
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .dash-ham{display:flex;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .sb-overlay.show{display:block;}
+}
+@media(max-width:640px){
+  .content{padding:18px 16px;}
+  .topbar{padding:0 16px;}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .kpi{padding:16px 12px;}
+  .kpi-val{font-size:1.5rem;}
+  .dash-grid{grid-template-columns:1fr;}
+}
+@media(max-width:375px){
+  .kpi-grid{gap:8px;}
+  .kpi{padding:12px 10px;}
+  .kpi-val{font-size:1.3rem;}
+}
+</style>
+</head>
+<body>
+<div class="sb-overlay" id="sbOverlay" onclick="closeSb()"></div>
+<div class="dash-wrap">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <a href="index.html" class="s-logo"><div class="s-logo-mark">S</div><div class="s-logo-text">STACK<em>LY</em></div></a>
+    </div>
+    <div class="sb-user">
+      <div class="sb-av">RK</div>
+      <div><div class="sb-uname">Rajesh Kumar</div><div class="sb-urole">Property Manager</div><div class="sb-rbadge">Admin</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-sec">Overview</div>
+      <div class="sb-link active"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></div>
+      <a href="properties.html" class="sb-link"><i class="fa-solid fa-building"></i><span>Properties</span></a>
+      <a href="404page.html" class="sb-link" onclick="pmsNav(event)"><i class="fa-solid fa-users"></i><span>Tenants</span><span class="sb-badge">9+</span></a>
+      <a href="404page.html" class="sb-link" onclick="pmsNav(event)"><i class="fa-solid fa-envelope-open-text"></i><span>Enquiries</span><span class="sb-badge">7</span></a>
+      <div class="sb-sec">Management</div>
+      <a href="404page.html" class="sb-link" onclick="pmsNav(event)"><i class="fa-solid fa-wrench"></i><span>Maintenance</span></a>
+      <a href="404page.html" class="sb-link" onclick="pmsNav(event)"><i class="fa-solid fa-file-contract"></i><span>Leases</span></a>
+      <a href="404page.html" class="sb-link" onclick="pmsNav(event)"><i class="fa-solid fa-chart-pie"></i><span>Analytics</span></a>
+      <div class="sb-sec">Account</div>
+      <a href="404page.html" class="sb-link" onclick="pmsNav(event)"><i class="fa-solid fa-sliders"></i><span>Settings</span></a>
+    </nav>
+    <div class="sb-foot">
+      <a href="index.html"><i class="fa-solid fa-house"></i>Back to Site</a>
+      <a href="login.html" style="color:rgba(239,68,68,0.65)"><i class="fa-solid fa-right-from-bracket"></i>Sign Out</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="tb-left">
+        <button class="dash-ham" id="dashHam" onclick="toggleSb()"><span></span><span></span><span></span></button>
+        <div class="tb-title">DASH<em>BOARD</em></div>
+      </div>
+      <div class="tb-actions">
+        <div class="tb-icon" onclick="pmsNav()"><i class="fa-regular fa-bell"></i><div class="tb-dot"></div></div>
+        <div class="tb-icon" onclick="pmsNav()"><i class="fa-regular fa-envelope"></i></div>
+        <div class="sb-av" style="cursor:pointer;width:34px;height:34px;font-size:0.78rem" onclick="pmsNav()">RK</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="greeting">
+        <h2 id="greet">Good Morning, <span style="color:var(--clr-accent2)">Rajesh</span> 🏙️</h2>
+        <p>Here's your portfolio overview for today.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-top"><div class="kpi-icon" style="background:rgba(192,57,43,0.12);color:var(--clr-accent2)"><i class="fa-solid fa-building"></i></div><div class="kpi-chg up"><i class="fa-solid fa-arrow-up"></i> 3.2%</div></div><div class="kpi-val" data-target="24">0</div><div class="kpi-lbl">Total Projects</div></div>
+        <div class="kpi"><div class="kpi-top"><div class="kpi-icon" style="background:rgba(0,184,148,0.12);color:var(--clr-teal)"><i class="fa-solid fa-envelope-open-text"></i></div><div class="kpi-chg up"><i class="fa-solid fa-arrow-up"></i> 18.4%</div></div><div class="kpi-val" data-target="142">0</div><div class="kpi-lbl">Enquiries</div></div>
+        <div class="kpi"><div class="kpi-top"><div class="kpi-icon" style="background:rgba(108,92,231,0.12);color:var(--clr-purple)"><i class="fa-solid fa-users"></i></div><div class="kpi-chg up"><i class="fa-solid fa-arrow-up"></i> 7.1%</div></div><div class="kpi-val" data-target="2840">0</div><div class="kpi-lbl">Registered Users</div></div>
+        <div class="kpi"><div class="kpi-top"><div class="kpi-icon" style="background:rgba(245,158,11,0.12);color:#f59e0b"><i class="fa-solid fa-indian-rupee-sign"></i></div><div class="kpi-chg up"><i class="fa-solid fa-arrow-up"></i> 12%</div></div><div class="kpi-val">₹38Cr</div><div class="kpi-lbl">Revenue</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dc">
+          <div class="dc-head"><div class="dc-title">Monthly Performance</div><a href="404page.html" class="dc-link" onclick="pmsNav(event)">Full Report →</a></div>
+          <div style="font-size:0.76rem;color:var(--clr-muted);margin-bottom:8px">Enquiries vs Bookings (last 6 months)</div>
+          <div class="chart-wrap">
+            <div class="cb" style="height:55%;background:linear-gradient(180deg,var(--clr-accent),rgba(192,57,43,0.2));animation-delay:0.1s"></div>
+            <div class="cb" style="height:35%;background:linear-gradient(180deg,var(--clr-teal),rgba(0,184,148,0.2));animation-delay:0.15s"></div>
+            <div class="cb" style="height:70%;background:linear-gradient(180deg,var(--clr-accent),rgba(192,57,43,0.2));animation-delay:0.2s"></div>
+            <div class="cb" style="height:45%;background:linear-gradient(180deg,var(--clr-teal),rgba(0,184,148,0.2));animation-delay:0.25s"></div>
+            <div class="cb" style="height:85%;background:linear-gradient(180deg,var(--clr-accent),rgba(192,57,43,0.2));animation-delay:0.3s"></div>
+            <div class="cb" style="height:60%;background:linear-gradient(180deg,var(--clr-teal),rgba(0,184,148,0.2));animation-delay:0.35s"></div>
+            <div class="cb" style="height:92%;background:linear-gradient(180deg,var(--clr-accent),rgba(192,57,43,0.2));animation-delay:0.4s"></div>
+            <div class="cb" style="height:68%;background:linear-gradient(180deg,var(--clr-teal),rgba(0,184,148,0.2));animation-delay:0.45s"></div>
+            <div class="cb" style="height:78%;background:linear-gradient(180deg,var(--clr-accent),rgba(192,57,43,0.2));animation-delay:0.5s"></div>
+            <div class="cb" style="height:90%;background:linear-gradient(180deg,var(--clr-teal),rgba(0,184,148,0.2));animation-delay:0.55s"></div>
+            <div class="cb" style="height:95%;background:linear-gradient(180deg,var(--clr-accent),rgba(192,57,43,0.2));animation-delay:0.6s"></div>
+            <div class="cb" style="height:72%;background:linear-gradient(180deg,var(--clr-teal),rgba(0,184,148,0.2));animation-delay:0.65s"></div>
+          </div>
+          <div style="display:flex;gap:16px">
+            <span style="display:flex;align-items:center;gap:5px;font-size:0.72rem;color:var(--clr-muted)"><span style="width:10px;height:10px;border-radius:2px;background:var(--clr-accent);display:inline-block"></span>Enquiries</span>
+            <span style="display:flex;align-items:center;gap:5px;font-size:0.72rem;color:var(--clr-muted)"><span style="width:10px;height:10px;border-radius:2px;background:var(--clr-teal);display:inline-block"></span>Bookings</span>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dc-head"><div class="dc-title">Recent Enquiries</div><a href="404page.html" class="dc-link" onclick="pmsNav(event)">View All →</a></div>
+          <div class="enq-item"><div class="enq-av" style="background:linear-gradient(135deg,var(--clr-accent),#8b0000)">AM</div><div><div class="enq-name">Arjun Mehta</div><div class="enq-prop">Stackly Altius — 3BHK, Porur</div></div><div class="enq-time">5m</div></div>
+          <div class="enq-item"><div class="enq-av" style="background:linear-gradient(135deg,#10b981,#065f46)">SP</div><div><div class="enq-name">Sunita Patel</div><div class="enq-prop">Stackly Crest — Villa, ECR</div></div><div class="enq-time">14m</div></div>
+          <div class="enq-item"><div class="enq-av" style="background:linear-gradient(135deg,#6c5ce7,#4c1d95)">KB</div><div><div class="enq-name">Karan Bose</div><div class="enq-prop">Stackly Pinnacle — Penthouse</div></div><div class="enq-time">41m</div></div>
+          <div class="enq-item"><div class="enq-av" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)">LK</div><div><div class="enq-name">Lavanya K</div><div class="enq-prop">Stackly Zenith — 2BHK</div></div><div class="enq-time">1hr</div></div>
+        </div>
+      </div>
+
+      <div class="dc">
+        <div class="dc-head"><div class="dc-title">Top Performing Properties</div><a href="properties.html" class="dc-link">Manage →</a></div>
+        <div class="prop-row"><div class="pr-thumb"><i class="fa-solid fa-building"></i></div><div><div class="pr-name">Stackly Altius</div><div class="pr-meta">Porur · 42 enquiries</div></div><div class="pr-price">₹1.8Cr</div></div>
+        <div class="prop-row"><div class="pr-thumb"><i class="fa-solid fa-home"></i></div><div><div class="pr-name">Stackly Crest</div><div class="pr-meta">ECR · 37 enquiries</div></div><div class="pr-price">₹3.2Cr</div></div>
+        <div class="prop-row"><div class="pr-thumb"><i class="fa-solid fa-city"></i></div><div><div class="pr-name">Stackly Pinnacle</div><div class="pr-meta">OMR · 29 enquiries</div></div><div class="pr-price">₹5.5Cr</div></div>
+        <div class="prop-row"><div class="pr-thumb"><i class="fa-solid fa-briefcase"></i></div><div><div class="pr-name">Stackly Exchange</div><div class="pr-meta">Velachery · 21 enquiries</div></div><div class="pr-price">₹95L</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+'use strict';
+function pmsNav(e){if(e&&e.preventDefault)e.preventDefault();sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+document.addEventListener('click',function(ev){var l=ev.target.closest('a[href]');if(l&&l.href&&l.href.indexOf('404page')!==-1)sessionStorage.setItem('pms_ref',window.location.href);});
+function toggleSb(){var s=document.getElementById('sidebar'),h=document.getElementById('dashHam'),o=document.getElementById('sbOverlay');s.classList.toggle('open');h.classList.toggle('open');o.classList.toggle('show');document.body.style.overflow=s.classList.contains('open')?'hidden':'';}
+function closeSb(){document.getElementById('sidebar').classList.remove('open');document.getElementById('dashHam').classList.remove('open');document.getElementById('sbOverlay').classList.remove('show');document.body.style.overflow='';}
+window.addEventListener('resize',function(){if(window.innerWidth>1024)closeSb();},{passive:true});
+(function(){var h=new Date().getHours();var t=h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening';document.getElementById('greet').innerHTML=t+', <span style="color:var(--clr-accent2)">Rajesh</span> 🏙️';})();
+function countUp(el){var raw=el.getAttribute('data-target');if(!raw)return;var target=parseInt(raw);var dur=1800,start=null;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var ease=1-Math.pow(1-p,3);el.textContent=Math.floor(ease*target).toLocaleString();if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+window.addEventListener('load',function(){document.querySelectorAll('.kpi-val[data-target]').forEach(countUp);});
+</script>
+</body>
+</html>

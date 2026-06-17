@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact — Stackly PMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* CONTACT PAGE CSS */
+.pg-hero{background:linear-gradient(135deg,#0d0d0d 0%,#141414 60%,#1a0a0a 100%);padding:160px 0 80px;text-align:center;position:relative;overflow:hidden;}
+.pg-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(192,57,43,0.1) 0%,transparent 60%);}
+.pg-hero h1{font-family:var(--font-head);font-size:clamp(2.2rem,5vw,3.6rem);color:#fff;margin-bottom:14px;position:relative;}
+.pg-hero h1 em{color:var(--clr-accent2);font-style:italic;}
+.pg-hero p{color:rgba(255,255,255,0.55);font-size:1rem;max-width:440px;margin:0 auto;line-height:1.78;position:relative;}
+.breadcrumb{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:20px;font-size:0.78rem;color:rgba(255,255,255,0.38);position:relative;}
+.breadcrumb a{color:rgba(255,255,255,0.38);transition:color 0.28s ease;}.breadcrumb a:hover{color:var(--clr-accent2);}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start;padding:88px 0;}
+
+/* Info */
+.info-title{font-family:var(--font-head);font-size:1.7rem;font-weight:700;color:#fff;margin-bottom:10px;}
+.info-sub{font-size:0.9rem;color:var(--clr-muted);line-height:1.75;margin-bottom:36px;}
+.info-card{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:18px;border-radius:var(--radius-md);
+  background:var(--clr-card);border:1px solid var(--clr-border);
+  margin-bottom:12px;
+  transition:transform var(--t) var(--ease),border-color var(--t) var(--ease);
+}
+.info-card:hover{transform:translateX(5px);border-color:rgba(192,57,43,0.3);}
+.info-icon{
+  width:42px;height:42px;border-radius:var(--radius-sm);flex-shrink:0;
+  background:linear-gradient(135deg,var(--clr-accent),#8b0000);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;
+}
+.info-lbl{font-size:0.7rem;color:var(--clr-muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px;}
+.info-val{font-size:0.9rem;color:#fff;font-weight:500;}
+.info-val a{color:var(--clr-accent2);transition:color 0.28s;}
+.info-val a:hover{color:var(--clr-accent3);}
+.map-box{
+  border-radius:var(--radius-xl);height:200px;margin-top:22px;
+  background:linear-gradient(135deg,var(--clr-card),#1a0a0a);
+  border:1px solid var(--clr-border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  color:rgba(255,255,255,0.35);font-size:0.88rem;position:relative;overflow:hidden;
+}
+.map-grid{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(255,255,255,0.02) 30px),repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(255,255,255,0.02) 30px);}
+.map-box i{font-size:1.8rem;color:var(--clr-accent2);position:relative;}
+.map-box span{position:relative;}
+
+/* Form */
+.form-card{
+  background:var(--clr-card);border-radius:var(--radius-xl);
+  padding:44px 40px;border:1px solid var(--clr-border);
+  box-shadow:var(--shadow-lg);
+}
+.form-card-h{font-family:var(--font-head);font-size:1.5rem;color:#fff;margin-bottom:6px;}
+.form-card-sub{font-size:0.875rem;color:var(--clr-muted);margin-bottom:28px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-full{grid-column:1/-1;}
+.s-input{background:rgba(255,255,255,0.04);}
+.s-input:focus{background:rgba(192,57,43,0.06);}
+textarea.s-input{resize:vertical;min-height:120px;line-height:1.6;}
+select.s-input{cursor:pointer;}
+select.s-input option{background:#1a1a1a;color:#fff;}
+.submit-btn{
+  width:100%;padding:14px;margin-top:8px;
+  background:linear-gradient(135deg,var(--clr-accent),#8b0000);
+  color:#fff;border:none;border-radius:var(--radius-sm);
+  font-size:0.9rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:var(--shadow-accent);
+  transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),filter var(--t) var(--ease);
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(192,57,43,0.5);filter:brightness(1.08);}
+.submit-btn:active{transform:translateY(0);}
+.form-note{text-align:center;font-size:0.74rem;color:var(--clr-muted);margin-top:14px;}
+.form-note i{margin-right:4px;color:var(--clr-accent2);}
+
+@media(max-width:1024px){.contact-wrap{grid-template-columns:1fr;gap:40px;}}
+@media(max-width:560px){.form-card{padding:28px 20px;}.form-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header class="s-header always-solid" id="sHeader">
+  <div class="s-nav-inner">
+    <a href="index.html" class="s-logo">
+      <div class="s-logo-mark">S</div>
+      <div class="s-logo-text">STACK<em>LY</em></div>
+    </a>
+    <nav class="s-nav">
+      <a href="index.html" class="s-nav-link">Home</a>
+      <a href="about.html" class="s-nav-link">About</a>
+      <a href="services.html" class="s-nav-link">Services</a>
+      <a href="properties.html" class="s-nav-link">Properties</a>
+      <a href="contact.html" class="s-nav-link active">Contact</a>
+    </nav>
+    <div class="s-header-right">
+      <a href="login.html" class="s-btn-login">Login</a>
+      <button class="s-hamburger" id="sHam"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="s-mobile-menu" id="sMobileMenu">
+  <a href="index.html" class="s-nav-link">Home</a>
+  <a href="about.html" class="s-nav-link">About</a>
+  <a href="services.html" class="s-nav-link">Services</a>
+  <a href="properties.html" class="s-nav-link">Properties</a>
+  <a href="contact.html" class="s-nav-link active">Contact</a>
+  <a href="login.html" class="s-btn-login">Login</a>
+</div>
+
+<section class="pg-hero">
+  <div class="s-container" style="position:relative">
+    <div class="s-eyebrow" style="justify-content:center">Get In Touch</div>
+    <h1>Contact <em>Stackly</em></h1>
+    <p>Our team is ready to help you transform your property management experience.</p>
+    <nav class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" style="font-size:0.55rem"></i><span>Contact</span></nav>
+  </div>
+</section>
+
+<section style="background:#111;">
+  <div class="s-container">
+    <div class="contact-wrap">
+
+      <!-- Info -->
+      <div class="reveal-l">
+        <div class="s-eyebrow">Reach Us</div>
+        <h2 class="info-title">We'd Love to Hear From You</h2>
+        <p class="info-sub">Whether you have questions about features, pricing, or want a demo — our team responds within 2 hours.</p>
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div><div class="info-lbl">Head Office</div><div class="info-val">MMR Complex, Salem, Tamil Nadu — 636008</div></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+          <div><div class="info-lbl">Phone</div><div class="info-val">+91 44 4567 8901 &nbsp;|&nbsp; +91 98400 12345</div></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div><div class="info-lbl">Email</div><div class="info-val"><a href="mailto:hello@stackly.in">hello@stackly.in</a> &nbsp;|&nbsp; <a href="mailto:sales@stackly.in">sales@stackly.in</a></div></div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+          <div><div class="info-lbl">Working Hours</div><div class="info-val">Mon–Sat: 9:00 AM – 7:00 PM &nbsp;·&nbsp; Sun: 10 AM – 5 PM</div></div>
+        </div>
+        <div class="map-box">
+          <div class="map-grid"></div>
+          <i class="fa-solid fa-map-pin"></i>
+          <span>Salem, Tamil Nadu</span>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-card reveal-r">
+        <div class="form-card-h">Send Us a Message</div>
+        <div class="form-card-sub">Fill in the form and we'll get back within 2 business hours.</div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="s-form-group">
+              <label class="s-label">First Name *</label>
+              <input type="text" id="cf-first" class="s-input" placeholder="Rajesh"
+                oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"
+                onblur="cfVal(this,'name')">
+              <span class="s-err" id="e-cf-first"></span>
+            </div>
+            <div class="s-form-group">
+              <label class="s-label">Last Name *</label>
+              <input type="text" id="cf-last" class="s-input" placeholder="Kumar"
+                oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"
+                onblur="cfVal(this,'name')">
+              <span class="s-err" id="e-cf-last"></span>
+            </div>
+            <div class="s-form-group">
+              <label class="s-label">Phone *</label>
+              <input type="tel" id="cf-phone" class="s-input" placeholder="9840012345" maxlength="10"
+                oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+                onblur="cfVal(this,'phone')">
+              <span class="s-err" id="e-cf-phone"></span>
+            </div>
+            <div class="s-form-group">
+              <label class="s-label">Email *</label>
+              <input type="email" id="cf-email" class="s-input" placeholder="you@email.com"
+                onblur="cfVal(this,'email')">
+              <span class="s-err" id="e-cf-email"></span>
+            </div>
+            <div class="s-form-group form-full">
+              <label class="s-label">Subject *</label>
+              <select id="cf-subject" class="s-input" onblur="cfVal(this,'select')">
+                <option value="">Select a topic…</option>
+                <option>Property Management</option>
+                <option>Tenant Services</option>
+                <option>Pricing & Plans</option>
+                <option>Demo Request</option>
+                <option>Technical Support</option>
+                <option>Other</option>
+              </select>
+              <span class="s-err" id="e-cf-subject"></span>
+            </div>
+            <div class="s-form-group form-full">
+              <label class="s-label">Message *</label>
+              <textarea id="cf-message" class="s-input" placeholder="Tell us how we can help…"
+                onblur="cfVal(this,'textarea')"></textarea>
+              <span class="s-err" id="e-cf-message"></span>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+          <p class="form-note"><i class="fa-solid fa-lock"></i>Your information is 100% secure and never shared.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="s-footer">
+  <div class="s-footer-inner">
+    <div class="s-footer-grid">
+      <div class="s-footer-brand">
+        <div class="s-footer-logo"><div class="s-logo-mark">S</div><div class="s-logo-text">STACK<em>LY</em></div></div>
+        <p>Premium property management for modern real estate professionals.</p>
+        <div class="s-footer-socials">
+          <a href="https://wa.me/914445678901" class="s-social" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:hello@stackly.in" class="s-social"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="s-footer-col"><h5>Pages</h5><div class="s-footer-links">
+        <a href="index.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> Home</a>
+        <a href="about.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> About</a>
+        <a href="services.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> Services</a>
+        <a href="properties.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> Properties</a>
+      </div></div>
+      <div class="s-footer-col"><h5>Contact</h5><div class="s-footer-contact">
+        <div class="s-footer-ci"><i class="fa-solid fa-envelope"></i><a href="mailto:hello@stackly.in">hello@stackly.in</a></div>
+        <div class="s-footer-ci"><i class="fa-solid fa-phone"></i><span>+91 44 4567 8901</span></div>
+      </div></div>
+      <div class="s-footer-col"><h5>Legal</h5><div class="s-footer-links">
+        <a href="404page.html" class="s-footer-link" onclick="pmsNav(event)"><i class="fa-solid fa-chevron-right"></i> Privacy Policy</a>
+        <a href="404page.html" class="s-footer-link" onclick="pmsNav(event)"><i class="fa-solid fa-chevron-right"></i> Terms of Use</a>
+      </div></div>
+    </div>
+  </div>
+  <div class="s-footer-inner"><div class="s-footer-bottom">
+    <span>© 2026 Stackly. All rights reserved.</span>
+    <div class="s-footer-bottom-links">
+      <a href="404page.html" onclick="pmsNav(event)">Privacy</a>
+      <a href="404page.html" onclick="pmsNav(event)">Terms</a>
+    </div>
+  </div></div>
+</footer>
+<button class="s-btt" id="sBtt"><i class="fa-solid fa-arrow-up"></i></button>
+<a href="https://wa.me/914445678901" class="s-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+'use strict';
+function pmsNav(e){if(e&&e.preventDefault)e.preventDefault();sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+document.addEventListener('click',function(ev){var l=ev.target.closest('a[href]');if(l&&l.href&&l.href.indexOf('404page')!==-1)sessionStorage.setItem('pms_ref',window.location.href);});
+
+/* Hamburger */
+var ham=document.getElementById('sHam'),mob=document.getElementById('sMobileMenu');
+ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';});});
+
+/* Scroll */
+var btt=document.getElementById('sBtt');
+window.addEventListener('scroll',function(){btt.classList.toggle('show',window.scrollY>400);},{passive:true});
+btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+/* Reveal */
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(function(el){io.observe(el);});
+
+/* Form validation */
+function cfVal(el,type){
+  var val=el.value.trim(),msg='';
+  var err=document.getElementById('e-'+el.id);
+  if(type==='name'){
+    if(!val)msg='This field is required.';
+    else if(val.length<2)msg='At least 2 characters required.';
+  }else if(type==='phone'){
+    if(!val)msg='Phone number is required.';
+    else if(!/^[6-9][0-9]{9}$/.test(val))msg='Enter a valid 10-digit Indian mobile number.';
+  }else if(type==='email'){
+    if(!val)msg='Email is required.';
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))msg='Enter a valid email address.';
+  }else if(type==='select'){
+    if(!val)msg='Please select a topic.';
+  }else if(type==='textarea'){
+    if(!val)msg='Message is required.';
+    else if(val.length<10)msg='Please write at least 10 characters.';
+  }
+  if(err)err.textContent=msg;
+  el.classList.toggle('invalid',!!msg);
+  el.classList.toggle('valid',!msg&&!!val);
+  return !msg;
+}
+
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var fields=[
+    {id:'cf-first',t:'name'},{id:'cf-last',t:'name'},
+    {id:'cf-phone',t:'phone'},{id:'cf-email',t:'email'},
+    {id:'cf-subject',t:'select'},{id:'cf-message',t:'textarea'}
+  ];
+  var ok=true;
+  fields.forEach(function(f){if(!cfVal(document.getElementById(f.id),f.t))ok=false;});
+  if(ok){sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+});
+</script>
+</body>
+</html>

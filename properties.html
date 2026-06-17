@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Properties — Stackly PMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.pg-hero{background:#050505;padding:180px 0 90px;text-align:center;position:relative;overflow:hidden;}
+.pg-hero-img{position:absolute;inset:0;z-index:0;}
+.pg-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.1;}
+.pg-hero-inner{position:relative;z-index:2;}
+.pg-hero::after{content:'';position:absolute;inset:0;background:rgba(5,5,5,.75);z-index:1;}
+.pg-hero h1{font-family:var(--font-head);font-size:clamp(2.4rem,5vw,3.8rem);color:#fff;margin-bottom:14px;}
+.pg-hero h1 em{color:var(--clr-accent2);font-style:italic;}
+.pg-hero p{color:rgba(255,255,255,.52);font-size:1rem;max-width:480px;margin:0 auto;line-height:1.8;}
+.breadcrumb{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:18px;font-size:.78rem;color:rgba(255,255,255,.32);}
+.breadcrumb a{color:rgba(255,255,255,.32);transition:color .28s;}.breadcrumb a:hover{color:var(--clr-accent2);}
+
+.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:32px;padding:16px 20px;background:var(--clr-card);border-radius:18px;border:1px solid var(--clr-border);}
+.fb{padding:7px 18px;border-radius:50px;border:1.5px solid var(--clr-border);background:transparent;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;transition:all var(--t) var(--ease);}
+.fb:hover,.fb.active{background:var(--clr-accent);border-color:var(--clr-accent);color:#fff;}
+.srch-wrap{margin-left:auto;position:relative;}
+.srch-inp{padding:8px 16px 8px 36px;border:1.5px solid var(--clr-border);border-radius:50px;background:rgba(255,255,255,.04);color:#fff;font-size:.83rem;font-family:var(--font-body);outline:none;transition:all var(--t) var(--ease);width:200px;}
+.srch-inp::placeholder{color:var(--clr-muted);}
+.srch-inp:focus{border-color:var(--clr-accent2);background:rgba(192,57,43,.05);width:240px;}
+.srch-i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--clr-muted);font-size:.76rem;pointer-events:none;}
+
+.prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.prop-card{background:var(--clr-card);border-radius:20px;overflow:hidden;border:1px solid var(--clr-border);transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),border-color var(--t) var(--ease);}
+.prop-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(192,57,43,.2);}
+.prop-img{height:220px;position:relative;overflow:hidden;}
+.prop-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease);}
+.prop-card:hover .prop-img img{transform:scale(1.06);}
+.prop-img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;color:rgba(255,255,255,.12);}
+.prop-badge{position:absolute;top:14px;left:14px;font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:50px;}
+.pb-av{background:var(--clr-teal);color:#fff;}
+.pb-hot{background:var(--clr-accent);color:#fff;}
+.pb-ltd{background:#f59e0b;color:#fff;}
+.prop-price{position:absolute;bottom:14px;right:14px;background:rgba(5,5,5,.9);color:#fff;font-family:var(--font-head);font-size:.98rem;font-weight:700;padding:5px 13px;border-radius:8px;backdrop-filter:blur(12px);}
+.prop-body{padding:18px;}
+.prop-type{font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clr-accent2);margin-bottom:5px;}
+.prop-name{font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:5px;}
+.prop-loc{font-size:.8rem;color:var(--clr-muted);display:flex;align-items:center;gap:5px;margin-bottom:12px;}
+.prop-loc i{color:var(--clr-accent2);font-size:.67rem;}
+.prop-specs{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--clr-border);}
+.ps{display:flex;align-items:center;gap:4px;font-size:.75rem;color:rgba(255,255,255,.45);}
+.ps i{color:var(--clr-accent2);font-size:.68rem;}
+.prop-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--clr-border);}
+.enq-btn{padding:7px 16px;background:var(--clr-accent);color:#fff;border:none;border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all var(--t) var(--ease);}
+.enq-btn:hover{background:#8b0000;transform:translateY(-1px);}
+.save-btn{width:34px;height:34px;border:1.5px solid var(--clr-border);border-radius:8px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--clr-muted);transition:all var(--t) var(--ease);}
+.save-btn:hover{border-color:var(--clr-accent2);color:var(--clr-accent2);}
+
+/* results info bar */
+.results-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;font-size:.82rem;color:var(--clr-muted);}
+.results-bar strong{color:#fff;}
+
+@media(max-width:1024px){.prop-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.prop-grid{grid-template-columns:1fr;}.filter-bar{flex-wrap:wrap;}.srch-wrap{width:100%;margin-left:0;}.srch-inp{width:100%;}}
+</style>
+</head>
+<body>
+<header class="s-header always-solid" id="sHeader">
+  <div class="s-nav-inner">
+    <a href="index.html" class="s-logo"><div class="s-logo-mark">S</div><div class="s-logo-text">STACK<em>LY</em></div></a>
+    <nav class="s-nav"><a href="index.html" class="s-nav-link">Home</a><a href="about.html" class="s-nav-link">About</a><a href="services.html" class="s-nav-link">Services</a><a href="properties.html" class="s-nav-link active">Properties</a><a href="contact.html" class="s-nav-link">Contact</a></nav>
+    <div class="s-header-right"><a href="login.html" class="s-btn-login">Login</a><button class="s-hamburger" id="sHam"><span></span><span></span><span></span></button></div>
+  </div>
+</header>
+<div class="s-mobile-menu" id="sMob"><a href="index.html" class="s-nav-link">Home</a><a href="about.html" class="s-nav-link">About</a><a href="services.html" class="s-nav-link">Services</a><a href="properties.html" class="s-nav-link active">Properties</a><a href="contact.html" class="s-nav-link">Contact</a><a href="login.html" class="s-btn-login">Login</a></div>
+
+<section class="pg-hero">
+  <div class="pg-hero-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1400&auto=format&fit=crop&q=60" alt="Properties"></div>
+  <div class="s-container pg-hero-inner">
+    <div class="s-eyebrow" style="justify-content:center">Portfolio</div>
+    <h1>Premium <em>Properties</em></h1>
+    <p>Discover handpicked properties across India's most sought-after locations. Every listing is verified and managed by Stackly.</p>
+    <nav class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" style="font-size:.55rem"></i><span>Properties</span></nav>
+  </div>
+</section>
+
+<section class="s-section" style="background:#111">
+  <div class="s-container">
+    <div class="filter-bar">
+      <button class="fb active" onclick="filterProps(this,'all')">All</button>
+      <button class="fb" onclick="filterProps(this,'apartment')">Apartments</button>
+      <button class="fb" onclick="filterProps(this,'villa')">Villas</button>
+      <button class="fb" onclick="filterProps(this,'commercial')">Commercial</button>
+      <button class="fb" onclick="filterProps(this,'penthouse')">Penthouse</button>
+      <div class="srch-wrap"><i class="fa-solid fa-search srch-i"></i><input type="text" class="srch-inp" placeholder="Search by name, location…" oninput="searchProps(this.value)"></div>
+    </div>
+    <div class="results-bar"><span>Showing <strong id="resultCount">6</strong> properties</span><span>Sorted by: Newest</span></div>
+    <div class="prop-grid" id="propGrid">
+      <div class="prop-card reveal" data-type="apartment">
+        <div class="prop-img" style="background:linear-gradient(135deg,#1a0505,#141414)">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=560&auto=format&fit=crop&q=70" alt="Stackly Altius" onerror="this.style.display='none'">
+          <div class="prop-img-fallback"><i class="fa-solid fa-building"></i></div>
+          <div class="prop-badge pb-av">Available</div><div class="prop-price">₹1.8 Cr</div>
+        </div>
+        <div class="prop-body"><div class="prop-type">Luxury Apartment</div><div class="prop-name">Stackly Altius</div><div class="prop-loc"><i class="fa-solid fa-location-dot"></i>Porur, Chennai</div><div class="prop-specs"><div class="ps"><i class="fa-solid fa-bed"></i>3 BHK</div><div class="ps"><i class="fa-solid fa-bath"></i>2 Bath</div><div class="ps"><i class="fa-solid fa-ruler-combined"></i>1,450 sqft</div></div><div class="prop-foot"><button class="enq-btn" onclick="pmsNav()">Enquire Now</button><button class="save-btn"><i class="fa-regular fa-heart"></i></button></div></div>
+      </div>
+      <div class="prop-card reveal" data-type="villa" style="transition-delay:.06s">
+        <div class="prop-img" style="background:linear-gradient(135deg,#051a05,#141414)">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=560&auto=format&fit=crop&q=70" alt="Stackly Crest" onerror="this.style.display='none'">
+          <div class="prop-img-fallback"><i class="fa-solid fa-house-chimney"></i></div>
+          <div class="prop-badge pb-hot">Premium</div><div class="prop-price">₹3.2 Cr</div>
+        </div>
+        <div class="prop-body"><div class="prop-type">Villa</div><div class="prop-name">Stackly Crest</div><div class="prop-loc"><i class="fa-solid fa-location-dot"></i>ECR, Chennai</div><div class="prop-specs"><div class="ps"><i class="fa-solid fa-bed"></i>4 BHK</div><div class="ps"><i class="fa-solid fa-bath"></i>3 Bath</div><div class="ps"><i class="fa-solid fa-ruler-combined"></i>2,800 sqft</div></div><div class="prop-foot"><button class="enq-btn" onclick="pmsNav()">Enquire Now</button><button class="save-btn"><i class="fa-regular fa-heart"></i></button></div></div>
+      </div>
+      <div class="prop-card reveal" data-type="penthouse" style="transition-delay:.12s">
+        <div class="prop-img" style="background:linear-gradient(135deg,#1a051a,#141414)">
+          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=560&auto=format&fit=crop&q=70" alt="Stackly Pinnacle" onerror="this.style.display='none'">
+          <div class="prop-img-fallback"><i class="fa-solid fa-city"></i></div>
+          <div class="prop-badge pb-ltd">2 Left</div><div class="prop-price">₹5.5 Cr</div>
+        </div>
+        <div class="prop-body"><div class="prop-type">Penthouse</div><div class="prop-name">Stackly Pinnacle</div><div class="prop-loc"><i class="fa-solid fa-location-dot"></i>OMR, Chennai</div><div class="prop-specs"><div class="ps"><i class="fa-solid fa-bed"></i>4 BHK</div><div class="ps"><i class="fa-solid fa-bath"></i>4 Bath</div><div class="ps"><i class="fa-solid fa-ruler-combined"></i>3,600 sqft</div></div><div class="prop-foot"><button class="enq-btn" onclick="pmsNav()">Enquire Now</button><button class="save-btn"><i class="fa-regular fa-heart"></i></button></div></div>
+      </div>
+      <div class="prop-card reveal" data-type="commercial" style="transition-delay:.09s">
+        <div class="prop-img" style="background:linear-gradient(135deg,#05051a,#141414)">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=560&auto=format&fit=crop&q=70" alt="Stackly Exchange" onerror="this.style.display='none'">
+          <div class="prop-img-fallback"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="prop-badge pb-av">For Lease</div><div class="prop-price">₹95 L</div>
+        </div>
+        <div class="prop-body"><div class="prop-type">Commercial</div><div class="prop-name">Stackly Exchange</div><div class="prop-loc"><i class="fa-solid fa-location-dot"></i>Velachery, Chennai</div><div class="prop-specs"><div class="ps"><i class="fa-solid fa-users"></i>50 Seats</div><div class="ps"><i class="fa-solid fa-wifi"></i>Smart</div><div class="ps"><i class="fa-solid fa-ruler-combined"></i>2,000 sqft</div></div><div class="prop-foot"><button class="enq-btn" onclick="pmsNav()">Enquire Now</button><button class="save-btn"><i class="fa-regular fa-heart"></i></button></div></div>
+      </div>
+      <div class="prop-card reveal" data-type="apartment" style="transition-delay:.15s">
+        <div class="prop-img" style="background:linear-gradient(135deg,#1a1a05,#141414)">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=560&auto=format&fit=crop&q=70" alt="Stackly Zenith" onerror="this.style.display='none'">
+          <div class="prop-img-fallback"><i class="fa-solid fa-building"></i></div>
+          <div class="prop-badge pb-av">Available</div><div class="prop-price">₹1.2 Cr</div>
+        </div>
+        <div class="prop-body"><div class="prop-type">Apartment</div><div class="prop-name">Stackly Zenith</div><div class="prop-loc"><i class="fa-solid fa-location-dot"></i>Sholinganallur, Chennai</div><div class="prop-specs"><div class="ps"><i class="fa-solid fa-bed"></i>2 BHK</div><div class="ps"><i class="fa-solid fa-bath"></i>2 Bath</div><div class="ps"><i class="fa-solid fa-ruler-combined"></i>1,100 sqft</div></div><div class="prop-foot"><button class="enq-btn" onclick="pmsNav()">Enquire Now</button><button class="save-btn"><i class="fa-regular fa-heart"></i></button></div></div>
+      </div>
+      <div class="prop-card reveal" data-type="villa" style="transition-delay:.21s">
+        <div class="prop-img" style="background:linear-gradient(135deg,#051a1a,#141414)">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=560&auto=format&fit=crop&q=70" alt="Stackly Azure" onerror="this.style.display='none'">
+          <div class="prop-img-fallback"><i class="fa-solid fa-home"></i></div>
+          <div class="prop-badge pb-hot">New Launch</div><div class="prop-price">₹4.1 Cr</div>
+        </div>
+        <div class="prop-body"><div class="prop-type">Villa</div><div class="prop-name">Stackly Azure</div><div class="prop-loc"><i class="fa-solid fa-location-dot"></i>Kelambakkam, Chennai</div><div class="prop-specs"><div class="ps"><i class="fa-solid fa-bed"></i>5 BHK</div><div class="ps"><i class="fa-solid fa-bath"></i>4 Bath</div><div class="ps"><i class="fa-solid fa-ruler-combined"></i>3,200 sqft</div></div><div class="prop-foot"><button class="enq-btn" onclick="pmsNav()">Enquire Now</button><button class="save-btn"><i class="fa-regular fa-heart"></i></button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="s-footer"><div class="s-footer-inner"><div class="s-footer-grid">
+  <div class="s-footer-brand"><div class="s-footer-logo"><div class="s-logo-mark">S</div><div class="s-logo-text">STACK<em>LY</em></div></div><p>Premium property management platform.</p></div>
+  <div class="s-footer-col"><h5>Pages</h5><div class="s-footer-links"><a href="index.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> Home</a><a href="contact.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> Contact</a></div></div>
+  <div class="s-footer-col"><h5>Contact</h5><div class="s-footer-contact"><div class="s-footer-ci"><i class="fa-solid fa-envelope"></i><a href="mailto:hello@stackly.in">hello@stackly.in</a></div></div></div>
+  <div class="s-footer-col"><h5>Legal</h5><div class="s-footer-links"><a href="404page.html" class="s-footer-link" onclick="pmsNav(event)"><i class="fa-solid fa-chevron-right"></i> Privacy</a></div></div>
+</div></div><div class="s-footer-inner"><div class="s-footer-bottom"><span>© 2026 Stackly. All rights reserved.</span></div></div></footer>
+<button class="s-btt" id="sBtt"><i class="fa-solid fa-arrow-up"></i></button>
+<a href="https://wa.me/914445678901" class="s-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script>
+'use strict';
+function pmsNav(e){if(e&&e.preventDefault)e.preventDefault();sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+document.addEventListener('click',function(ev){var l=ev.target.closest('a[href]');if(l&&l.href&&l.href.indexOf('404page')!==-1)sessionStorage.setItem('pms_ref',window.location.href);});
+var ham=document.getElementById('sHam'),mob=document.getElementById('sMob');
+ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';});});
+var btt=document.getElementById('sBtt');
+window.addEventListener('scroll',function(){btt.classList.toggle('show',window.scrollY>400);},{passive:true});
+btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+function filterProps(btn,type){
+  document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  var cards=document.querySelectorAll('#propGrid .prop-card');
+  var count=0;
+  cards.forEach(function(c){var show=type==='all'||c.dataset.type===type;c.style.display=show?'':'none';if(show)count++;});
+  document.getElementById('resultCount').textContent=count;
+}
+function searchProps(v){
+  v=v.toLowerCase();
+  var cards=document.querySelectorAll('#propGrid .prop-card');
+  var count=0;
+  cards.forEach(function(c){var show=c.textContent.toLowerCase().includes(v);c.style.display=show?'':'none';if(show)count++;});
+  document.getElementById('resultCount').textContent=count;
+}
+document.querySelectorAll('.save-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var i=this.querySelector('i');
+    i.classList.toggle('fa-regular');i.classList.toggle('fa-solid');
+    this.style.borderColor=i.classList.contains('fa-solid')?'var(--clr-accent2)':'';
+    this.style.color=i.classList.contains('fa-solid')?'var(--clr-accent2)':'';
+  });
+});
+</script>
+</body>
+</html>

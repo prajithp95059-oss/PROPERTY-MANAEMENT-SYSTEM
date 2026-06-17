@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Services — Stackly PMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+.pg-hero{background:#050505;padding:180px 0 90px;text-align:center;position:relative;overflow:hidden;}
+.pg-hero-img{position:absolute;inset:0;z-index:0;}
+.pg-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.07;}
+.pg-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 60%,rgba(192,57,43,.1) 0%,transparent 60%);z-index:1;}
+.pg-hero-inner{position:relative;z-index:2;}
+.pg-hero h1{font-family:var(--font-head);font-size:clamp(2.4rem,5vw,3.8rem);color:#fff;margin-bottom:14px;}
+.pg-hero h1 em{color:var(--clr-accent2);font-style:italic;}
+.pg-hero p{color:rgba(255,255,255,.52);font-size:1rem;max-width:480px;margin:0 auto;line-height:1.8;}
+.breadcrumb{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:18px;font-size:.78rem;color:rgba(255,255,255,.32);}
+.breadcrumb a{color:rgba(255,255,255,.32);transition:color .28s;}.breadcrumb a:hover{color:var(--clr-accent2);}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.svc-card{background:var(--clr-card);border-radius:18px;overflow:hidden;border:1px solid var(--clr-border);transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),border-color var(--t) var(--ease);}
+.svc-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(192,57,43,.22);}
+.svc-img{height:160px;position:relative;overflow:hidden;}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease);opacity:.75;}
+.svc-card:hover .svc-img img{transform:scale(1.07);}
+.svc-img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.svc-body{padding:22px;}
+.svc-title{font-family:var(--font-head);font-size:1.08rem;font-weight:700;color:#fff;margin-bottom:8px;}
+.svc-desc{font-size:.85rem;color:var(--clr-muted);line-height:1.7;margin-bottom:14px;}
+.svc-list{display:flex;flex-direction:column;gap:6px;}
+.svc-item{display:flex;align-items:center;gap:6px;font-size:.78rem;color:rgba(255,255,255,.48);}
+.svc-item i{color:var(--clr-teal);font-size:.65rem;flex-shrink:0;}
+
+/* compare table */
+.compare-wrap{overflow-x:auto;margin-top:52px;}
+.compare-tbl{width:100%;border-collapse:collapse;min-width:600px;}
+.compare-tbl th{text-align:left;padding:14px 16px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clr-accent2);border-bottom:1px solid var(--clr-border);}
+.compare-tbl td{padding:13px 16px;font-size:.85rem;color:rgba(255,255,255,.6);border-bottom:1px solid var(--clr-border2);}
+.compare-tbl tr:hover td{background:rgba(255,255,255,.02);}
+.compare-tbl .chk{color:var(--clr-teal);}
+.compare-tbl .dash{color:var(--clr-muted);}
+
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.price-card{border-radius:20px;padding:38px 28px;border:1px solid var(--clr-border);background:var(--clr-card);transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease);position:relative;}
+.price-card.hot{background:linear-gradient(135deg,#1a0505,#120202);border-color:rgba(192,57,43,.32);transform:scale(1.03);}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.price-card.hot:hover{transform:scale(1.03) translateY(-6px);}
+.hot-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--clr-accent);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:50px;box-shadow:var(--shadow-accent);white-space:nowrap;}
+.price-plan{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--clr-accent2);margin-bottom:8px;}
+.price-amount{font-family:var(--font-head);font-size:2.5rem;font-weight:700;color:#fff;line-height:1;margin-bottom:4px;}
+.price-per{font-size:.78rem;color:var(--clr-muted);margin-bottom:22px;}
+.price-features{display:flex;flex-direction:column;gap:9px;margin-bottom:28px;}
+.pf{display:flex;align-items:center;gap:8px;font-size:.85rem;color:rgba(255,255,255,.62);}
+.pf i{color:var(--clr-teal);font-size:.8rem;}
+.price-btn{width:100%;padding:12px;border-radius:var(--radius-sm);font-size:.875rem;font-weight:600;cursor:pointer;border:none;font-family:var(--font-body);transition:all var(--t) var(--ease);}
+.pb-o{background:transparent;color:var(--clr-accent2);border:1.5px solid var(--clr-accent);}
+.pb-o:hover{background:var(--clr-accent);color:#fff;transform:translateY(-2px);}
+.pb-f{background:linear-gradient(135deg,var(--clr-accent),#8b0000);color:#fff;box-shadow:var(--shadow-accent);}
+.pb-f:hover{transform:translateY(-2px);filter:brightness(1.08);}
+
+/* faq */
+.faq-list{margin-top:48px;display:flex;flex-direction:column;gap:12px;}
+.faq-item{background:var(--clr-card);border-radius:14px;border:1px solid var(--clr-border);overflow:hidden;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;cursor:pointer;color:#fff;font-size:.9rem;font-weight:500;gap:12px;transition:color var(--t) var(--ease);}
+.faq-q:hover{color:var(--clr-accent2);}
+.faq-q i{flex-shrink:0;transition:transform var(--t) var(--ease);color:var(--clr-accent2);}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .3s ease;}
+.faq-item.open .faq-a{max-height:300px;padding:0 20px 18px;}
+.faq-a p{font-size:.85rem;color:var(--clr-muted);line-height:1.72;}
+
+@media(max-width:1024px){.svc-grid{grid-template-columns:1fr 1fr;}.price-grid{grid-template-columns:1fr;}.price-card.hot{transform:scale(1);}.price-card.hot:hover{transform:translateY(-6px);}}
+@media(max-width:640px){.svc-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="s-header always-solid" id="sHeader">
+  <div class="s-nav-inner">
+    <a href="index.html" class="s-logo"><div class="s-logo-mark">S</div><div class="s-logo-text">STACK<em>LY</em></div></a>
+    <nav class="s-nav"><a href="index.html" class="s-nav-link">Home</a><a href="about.html" class="s-nav-link">About</a><a href="services.html" class="s-nav-link active">Services</a><a href="properties.html" class="s-nav-link">Properties</a><a href="contact.html" class="s-nav-link">Contact</a></nav>
+    <div class="s-header-right"><a href="login.html" class="s-btn-login">Login</a><button class="s-hamburger" id="sHam"><span></span><span></span><span></span></button></div>
+  </div>
+</header>
+<div class="s-mobile-menu" id="sMob"><a href="index.html" class="s-nav-link">Home</a><a href="about.html" class="s-nav-link">About</a><a href="services.html" class="s-nav-link active">Services</a><a href="properties.html" class="s-nav-link">Properties</a><a href="contact.html" class="s-nav-link">Contact</a><a href="login.html" class="s-btn-login">Login</a></div>
+
+<section class="pg-hero">
+  <div class="pg-hero-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&auto=format&fit=crop&q=60" alt="Services"></div>
+  <div style="position:absolute;inset:0;background:rgba(5,5,5,.82);z-index:1;"></div>
+  <div class="s-container pg-hero-inner">
+    <div class="s-eyebrow" style="justify-content:center">What We Offer</div>
+    <h1>Our <em>Services</em></h1>
+    <p>Comprehensive property management solutions designed for scale, efficiency, and sustainable growth.</p>
+    <nav class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right" style="font-size:.55rem"></i><span>Services</span></nav>
+  </div>
+</section>
+
+<section class="s-section" style="background:#111">
+  <div class="s-container">
+    <div style="text-align:center"><div class="s-eyebrow" style="justify-content:center">Core Services</div><h2 class="s-title" style="text-align:center">Everything Your <em>Portfolio Needs</em></h2><div class="s-divider center"></div></div>
+    <div class="svc-grid">
+      <div class="svc-card reveal"><div class="svc-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=560&auto=format&fit=crop&q=70" alt="Dashboard"><div class="svc-img-fallback" style="background:rgba(192,57,43,.08);color:var(--clr-accent2)"><i class="fa-solid fa-gauge-high"></i></div></div><div class="svc-body"><div class="svc-title">Property Dashboard</div><p class="svc-desc">Central hub for all your data — occupancy, revenue, maintenance in real time.</p><div class="svc-list"><div class="svc-item"><i class="fa-solid fa-check"></i>Live KPI monitoring</div><div class="svc-item"><i class="fa-solid fa-check"></i>Custom report builder</div><div class="svc-item"><i class="fa-solid fa-check"></i>Multi-property view</div></div></div></div>
+      <div class="svc-card reveal" style="transition-delay:.07s"><div class="svc-img"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=560&auto=format&fit=crop&q=70" alt="Tenants"><div class="svc-img-fallback" style="background:rgba(0,184,148,.07);color:var(--clr-teal)"><i class="fa-solid fa-users"></i></div></div><div class="svc-body"><div class="svc-title">Tenant Management</div><p class="svc-desc">Manage every tenant interaction from onboarding to offboarding with zero friction.</p><div class="svc-list"><div class="svc-item"><i class="fa-solid fa-check"></i>Digital tenant portal</div><div class="svc-item"><i class="fa-solid fa-check"></i>Automated reminders</div><div class="svc-item"><i class="fa-solid fa-check"></i>Communication hub</div></div></div></div>
+      <div class="svc-card reveal" style="transition-delay:.14s"><div class="svc-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=560&auto=format&fit=crop&q=70" alt="Finance"><div class="svc-img-fallback" style="background:rgba(108,92,231,.07);color:var(--clr-purple)"><i class="fa-solid fa-indian-rupee-sign"></i></div></div><div class="svc-body"><div class="svc-title">Rent Collection</div><p class="svc-desc">Automated collection with UPI, auto-debit and multi-gateway support.</p><div class="svc-list"><div class="svc-item"><i class="fa-solid fa-check"></i>Auto-debit & UPI</div><div class="svc-item"><i class="fa-solid fa-check"></i>Digital receipts</div><div class="svc-item"><i class="fa-solid fa-check"></i>Late fee automation</div></div></div></div>
+      <div class="svc-card reveal" style="transition-delay:.1s"><div class="svc-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=560&auto=format&fit=crop&q=70" alt="Maintenance"><div class="svc-img-fallback" style="background:rgba(192,57,43,.08);color:var(--clr-accent3)"><i class="fa-solid fa-wrench"></i></div></div><div class="svc-body"><div class="svc-title">Maintenance Tracking</div><p class="svc-desc">Raise, assign and resolve maintenance with vendor coordination built in.</p><div class="svc-list"><div class="svc-item"><i class="fa-solid fa-check"></i>Work order system</div><div class="svc-item"><i class="fa-solid fa-check"></i>Vendor directory</div><div class="svc-item"><i class="fa-solid fa-check"></i>SLA tracking</div></div></div></div>
+      <div class="svc-card reveal" style="transition-delay:.17s"><div class="svc-img"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=560&auto=format&fit=crop&q=70" alt="Leasing"><div class="svc-img-fallback" style="background:rgba(0,184,148,.07);color:var(--clr-teal)"><i class="fa-solid fa-file-contract"></i></div></div><div class="svc-body"><div class="svc-title">Digital Leasing</div><p class="svc-desc">RERA-compliant digital leases with e-signature and auto-renewal.</p><div class="svc-list"><div class="svc-item"><i class="fa-solid fa-check"></i>E-signature support</div><div class="svc-item"><i class="fa-solid fa-check"></i>Template library</div><div class="svc-item"><i class="fa-solid fa-check"></i>Secure cloud storage</div></div></div></div>
+      <div class="svc-card reveal" style="transition-delay:.24s"><div class="svc-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=560&auto=format&fit=crop&q=70" alt="Analytics"><div class="svc-img-fallback" style="background:rgba(108,92,231,.07);color:var(--clr-purple)"><i class="fa-solid fa-chart-pie"></i></div></div><div class="svc-body"><div class="svc-title">Analytics & Reports</div><p class="svc-desc">Predictive analytics and financial intelligence to maximise ROI.</p><div class="svc-list"><div class="svc-item"><i class="fa-solid fa-check"></i>AI revenue forecasting</div><div class="svc-item"><i class="fa-solid fa-check"></i>Occupancy trends</div><div class="svc-item"><i class="fa-solid fa-check"></i>Custom exports</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature compare -->
+<section class="s-section" style="background:#0a0a0a">
+  <div class="s-container">
+    <div style="text-align:center"><div class="s-eyebrow" style="justify-content:center">Comparison</div><h2 class="s-title" style="text-align:center">How We Compare to <em>Traditional Methods</em></h2><div class="s-divider center"></div></div>
+    <div class="compare-wrap reveal">
+      <table class="compare-tbl">
+        <tr><th>Feature</th><th>Stackly</th><th>Spreadsheets</th><th>Other PMS</th></tr>
+        <tr><td>Real-time portfolio dashboard</td><td class="chk"><i class="fa-solid fa-check"></i></td><td class="dash">—</td><td class="dash">Partial</td></tr>
+        <tr><td>Mobile-first design</td><td class="chk"><i class="fa-solid fa-check"></i></td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td>UPI / Auto-debit rent collection</td><td class="chk"><i class="fa-solid fa-check"></i></td><td class="dash">—</td><td class="dash">Partial</td></tr>
+        <tr><td>RERA compliance module</td><td class="chk"><i class="fa-solid fa-check"></i></td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td>Tenant self-service portal</td><td class="chk"><i class="fa-solid fa-check"></i></td><td class="dash">—</td><td class="chk"><i class="fa-solid fa-check"></i></td></tr>
+        <tr><td>AI revenue forecasting</td><td class="chk"><i class="fa-solid fa-check"></i></td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td>Setup time</td><td style="color:var(--clr-teal)">1 afternoon</td><td>Hours per week</td><td>Weeks</td></tr>
+        <tr><td>Indian customer support</td><td class="chk"><i class="fa-solid fa-check"></i></td><td class="dash">—</td><td class="dash">—</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="s-section" style="background:#111">
+  <div class="s-container">
+    <div style="text-align:center"><div class="s-eyebrow" style="justify-content:center">Pricing</div><h2 class="s-title" style="text-align:center">Simple <em>Transparent</em> Pricing</h2><p class="s-desc" style="text-align:center;margin:0 auto">No hidden fees. Cancel anytime. All plans include free onboarding.</p><div class="s-divider center"></div></div>
+    <div class="price-grid">
+      <div class="price-card reveal"><div class="price-plan">Starter</div><div class="price-amount">₹1,999</div><div class="price-per">per month · up to 25 units</div><div class="price-features"><div class="pf"><i class="fa-solid fa-check"></i>25 units</div><div class="pf"><i class="fa-solid fa-check"></i>Tenant portal</div><div class="pf"><i class="fa-solid fa-check"></i>Rent collection</div><div class="pf"><i class="fa-solid fa-check"></i>Basic reports</div><div class="pf"><i class="fa-solid fa-check"></i>Email support</div></div><button class="price-btn pb-o" onclick="pmsNav()">Get Started</button></div>
+      <div class="price-card hot reveal" style="transition-delay:.1s"><div class="hot-badge">Most Popular</div><div class="price-plan">Professional</div><div class="price-amount">₹4,999</div><div class="price-per">per month · up to 100 units</div><div class="price-features"><div class="pf"><i class="fa-solid fa-check"></i>100 units</div><div class="pf"><i class="fa-solid fa-check"></i>Full tenant portal</div><div class="pf"><i class="fa-solid fa-check"></i>Advanced analytics</div><div class="pf"><i class="fa-solid fa-check"></i>Maintenance module</div><div class="pf"><i class="fa-solid fa-check"></i>AI forecasting</div><div class="pf"><i class="fa-solid fa-check"></i>Priority support</div></div><button class="price-btn pb-f" onclick="pmsNav()">Get Started</button></div>
+      <div class="price-card reveal" style="transition-delay:.2s"><div class="price-plan">Enterprise</div><div class="price-amount">Custom</div><div class="price-per">Unlimited · tailored SLA</div><div class="price-features"><div class="pf"><i class="fa-solid fa-check"></i>Unlimited units</div><div class="pf"><i class="fa-solid fa-check"></i>White-label</div><div class="pf"><i class="fa-solid fa-check"></i>API access</div><div class="pf"><i class="fa-solid fa-check"></i>Dedicated manager</div><div class="pf"><i class="fa-solid fa-check"></i>24/7 SLA support</div></div><button class="price-btn pb-o" onclick="window.location.href='contact.html'">Contact Sales</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s-section" style="background:#0a0a0a">
+  <div class="s-container">
+    <div style="text-align:center"><div class="s-eyebrow" style="justify-content:center">FAQ</div><h2 class="s-title" style="text-align:center">Common <em>Questions</em></h2><div class="s-divider center"></div></div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Is Stackly suitable for small landlords with just 2–3 properties?</span><i class="fa-solid fa-plus"></i></div><div class="faq-a"><p>Absolutely. Our Starter plan is designed for individuals managing 1–25 units. Many of our customers start with 2 properties and scale up as their portfolio grows. The platform is equally powerful at any size.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How long does setup take?</span><i class="fa-solid fa-plus"></i></div><div class="faq-a"><p>Most customers are fully live within one afternoon. We provide a free guided onboarding call, CSV import for your property list, and video tutorials for every feature. No technical knowledge required.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Is my data safe? Where is it stored?</span><i class="fa-solid fa-plus"></i></div><div class="faq-a"><p>All data is stored on AWS Mumbai servers (India data residency). We use AES-256 encryption at rest and TLS 1.3 in transit. We are SOC 2 Type II audited and RERA registered. Daily backups are retained for 90 days.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Can I migrate from my current software?</span><i class="fa-solid fa-plus"></i></div><div class="faq-a"><p>Yes — we support import from Excel, Google Sheets, and most major PMS platforms. Our onboarding team handles the migration for Professional and Enterprise customers at no additional charge.</p></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do you offer a free trial?</span><i class="fa-solid fa-plus"></i></div><div class="faq-a"><p>Yes, all plans include a free 30-day trial with full feature access. No credit card required. After 30 days, choose the plan that fits your portfolio or cancel with one click.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="s-footer"><div class="s-footer-inner"><div class="s-footer-grid">
+  <div class="s-footer-brand"><div class="s-footer-logo"><div class="s-logo-mark">S</div><div class="s-logo-text">STACK<em>LY</em></div></div><p>Premium property management platform.</p></div>
+  <div class="s-footer-col"><h5>Pages</h5><div class="s-footer-links"><a href="index.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> Home</a><a href="about.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> About</a><a href="contact.html" class="s-footer-link"><i class="fa-solid fa-chevron-right"></i> Contact</a></div></div>
+  <div class="s-footer-col"><h5>Contact</h5><div class="s-footer-contact"><div class="s-footer-ci"><i class="fa-solid fa-envelope"></i><a href="mailto:hello@stackly.in">hello@stackly.in</a></div></div></div>
+  <div class="s-footer-col"><h5>Legal</h5><div class="s-footer-links"><a href="404page.html" class="s-footer-link" onclick="pmsNav(event)"><i class="fa-solid fa-chevron-right"></i> Privacy</a></div></div>
+</div></div><div class="s-footer-inner"><div class="s-footer-bottom"><span>© 2026 Stackly. All rights reserved.</span></div></div></footer>
+<button class="s-btt" id="sBtt"><i class="fa-solid fa-arrow-up"></i></button>
+<a href="https://wa.me/914445678901" class="s-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script>
+'use strict';
+function pmsNav(e){if(e&&e.preventDefault)e.preventDefault();sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+document.addEventListener('click',function(ev){var l=ev.target.closest('a[href]');if(l&&l.href&&l.href.indexOf('404page')!==-1)sessionStorage.setItem('pms_ref',window.location.href);});
+var ham=document.getElementById('sHam'),mob=document.getElementById('sMob');
+ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';});});
+var btt=document.getElementById('sBtt');
+window.addEventListener('scroll',function(){btt.classList.toggle('show',window.scrollY>400);},{passive:true});
+btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in');});},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(function(el){io.observe(el);});
+function toggleFaq(el){var item=el.parentElement;item.classList.toggle('open');}
+</script>
+</body>
+</html>

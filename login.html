@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Login — Stackly PMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#0d0d0d;min-height:100vh;display:flex;flex-direction:column;}
+.login-wrap{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+.login-left{background:linear-gradient(135deg,#0d0d0d 0%,#1a0a0a 50%,#0d0d0d 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 48px;position:relative;overflow:hidden;}
+.login-left::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(192,57,43,0.1) 0%,transparent 60%);pointer-events:none;}
+.ll-inner{position:relative;z-index:1;text-align:center;max-width:380px;}
+.ll-brand{margin-bottom:48px;}
+.ll-tag{font-family:var(--font-head);font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;line-height:1.18;margin-bottom:14px;}
+.ll-tag em{color:var(--clr-accent2);font-style:italic;}
+.ll-desc{font-size:0.9rem;color:rgba(255,255,255,0.48);line-height:1.75;margin-bottom:36px;}
+.ll-feats{display:flex;flex-direction:column;gap:12px;text-align:left;}
+.ll-feat{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.03);border:1px solid var(--clr-border);border-radius:var(--radius-md);padding:12px 16px;transition:background 0.28s ease;}
+.ll-feat:hover{background:rgba(255,255,255,0.06);}
+.ll-feat i{color:var(--clr-accent2);font-size:0.95rem;width:18px;text-align:center;}
+.ll-feat span{font-size:0.84rem;color:rgba(255,255,255,0.62);}
+.login-right{background:var(--clr-surface);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 48px;}
+.login-box{width:100%;max-width:420px;}
+.auth-tabs{display:flex;background:var(--clr-card);border-radius:var(--radius-md);padding:4px;margin-bottom:32px;border:1px solid var(--clr-border);}
+.auth-tab{flex:1;padding:10px;border:none;background:transparent;font-family:var(--font-body);font-size:0.875rem;font-weight:600;color:var(--clr-muted);border-radius:var(--radius-sm);cursor:pointer;transition:background 0.28s ease,color 0.28s ease,box-shadow 0.28s ease;}
+.auth-tab.active{background:var(--clr-accent);color:#fff;box-shadow:var(--shadow-accent);}
+.auth-form{display:none;}.auth-form.active{display:block;}
+.form-h{font-family:var(--font-head);font-size:1.5rem;color:#fff;margin-bottom:5px;}
+.form-sub{font-size:0.875rem;color:var(--clr-muted);margin-bottom:26px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.s-input{background:var(--clr-card);}
+.s-input:focus{background:rgba(192,57,43,0.06);}
+.s-input option{background:#1a1a1a;color:#fff;}
+.pwd-wrap{position:relative;}
+.pwd-wrap .s-input{padding-right:44px;}
+.pwd-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--clr-muted);cursor:pointer;font-size:0.9rem;transition:color 0.28s;}
+.pwd-eye:hover{color:var(--clr-accent2);}
+.forgot{display:block;text-align:right;font-size:0.78rem;color:var(--clr-accent2);margin:-10px 0 18px;transition:color 0.28s;}
+.forgot:hover{color:var(--clr-accent3);}
+.sub-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--clr-accent),#8b0000);color:#fff;border:none;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:600;cursor:pointer;transition:transform 0.28s ease,box-shadow 0.28s ease,filter 0.28s ease;box-shadow:var(--shadow-accent);}
+.sub-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(192,57,43,0.45);filter:brightness(1.07);}
+.divider-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--clr-muted);font-size:0.78rem;}
+.divider-or::before,.divider-or::after{content:'';flex:1;height:1px;background:var(--clr-border);}
+.social-btns{display:flex;gap:10px;}
+.social-btn2{flex:1;padding:11px;border:1.5px solid var(--clr-border);border-radius:var(--radius-sm);background:transparent;cursor:pointer;font-size:0.84rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;gap:8px;transition:border-color 0.28s ease,color 0.28s ease;font-family:var(--font-body);}
+.social-btn2:hover{border-color:var(--clr-accent2);color:var(--clr-accent3);}
+.back-link{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--clr-muted);margin-top:22px;justify-content:center;}
+.back-link a{color:var(--clr-accent2);transition:color 0.28s;}.back-link a:hover{color:var(--clr-accent3);}
+@media(max-width:768px){.login-wrap{grid-template-columns:1fr;}.login-left{display:none;}.login-right{padding:80px 24px 40px;}}
+@media(max-width:380px){.two-col{grid-template-columns:1fr;}.social-btns{flex-direction:column;}}
+</style>
+</head>
+<body>
+<header class="s-header always-solid" id="sHeader">
+  <div class="s-nav-inner">
+    <a href="index.html" class="s-logo"><div class="s-logo-mark">S</div><div class="s-logo-text">STACK<em>LY</em></div></a>
+    <nav class="s-nav">
+      <a href="index.html" class="s-nav-link">Home</a>
+      <a href="about.html" class="s-nav-link">About</a>
+      <a href="contact.html" class="s-nav-link">Contact</a>
+    </nav>
+    <div class="s-header-right">
+      <button class="s-hamburger" id="sHam"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="s-mobile-menu" id="sMobileMenu">
+  <a href="index.html" class="s-nav-link">Home</a>
+  <a href="about.html" class="s-nav-link">About</a>
+  <a href="contact.html" class="s-nav-link">Contact</a>
+</div>
+
+<div class="login-wrap">
+  <div class="login-left">
+    <div class="ll-inner">
+      <div class="ll-brand">
+        <a href="index.html" class="s-logo" style="justify-content:center">
+          <div class="s-logo-mark">S</div>
+          <div class="s-logo-text">STACK<em>LY</em></div>
+        </a>
+      </div>
+      <h2 class="ll-tag">Manage Properties <em>Smarter</em></h2>
+      <p class="ll-desc">Join 3,200+ property managers running their portfolios on Stackly.</p>
+      <div class="ll-feats">
+        <div class="ll-feat"><i class="fa-solid fa-gauge-high"></i><span>Real-time dashboard & analytics</span></div>
+        <div class="ll-feat"><i class="fa-solid fa-users"></i><span>Full tenant portal & communication</span></div>
+        <div class="ll-feat"><i class="fa-solid fa-file-contract"></i><span>Digital leasing & documents</span></div>
+        <div class="ll-feat"><i class="fa-solid fa-shield-check"></i><span>Bank-grade data security</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-form active" id="form-login">
+        <div class="form-h">Welcome back</div>
+        <div class="form-sub">Sign in to your Stackly account</div>
+        <form id="loginForm" novalidate>
+          <div class="s-form-group">
+            <label class="s-label">Email Address *</label>
+            <input type="email" id="l-email" class="s-input" placeholder="you@email.com" onblur="lv(this,'email')">
+            <span class="s-err" id="e-l-email"></span>
+          </div>
+          <div class="s-form-group">
+            <label class="s-label">Password *</label>
+            <div class="pwd-wrap">
+              <input type="password" id="l-pwd" class="s-input" placeholder="Your password" onblur="lv(this,'pwd')">
+              <button type="button" class="pwd-eye" onclick="togglePwd('l-pwd',this)"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="s-err" id="e-l-pwd"></span>
+          </div>
+          <a href="404page.html" class="forgot" onclick="pmsNav(event)">Forgot password?</a>
+          <button type="submit" class="sub-btn">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+          <div class="divider-or">or continue with</div>
+          <div class="social-btns">
+            <button type="button" class="social-btn2" onclick="pmsNav(null)"><i class="fab fa-google" style="color:#ea4335"></i> Google</button>
+            <button type="button" class="social-btn2" onclick="pmsNav(null)"><i class="fab fa-microsoft" style="color:#00a4ef"></i> Microsoft</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-form" id="form-register">
+        <div class="form-h">Get started free</div>
+        <div class="form-sub">Create your Stackly account today</div>
+        <form id="registerForm" novalidate>
+          <div class="two-col">
+            <div class="s-form-group">
+              <label class="s-label">First Name *</label>
+              <input type="text" id="r-first" class="s-input" placeholder="Rajesh"
+                oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" onblur="lv(this,'name')">
+              <span class="s-err" id="e-r-first"></span>
+            </div>
+            <div class="s-form-group">
+              <label class="s-label">Last Name *</label>
+              <input type="text" id="r-last" class="s-input" placeholder="Kumar"
+                oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')" onblur="lv(this,'name')">
+              <span class="s-err" id="e-r-last"></span>
+            </div>
+          </div>
+          <div class="s-form-group">
+            <label class="s-label">Email Address *</label>
+            <input type="email" id="r-email" class="s-input" placeholder="you@email.com" onblur="lv(this,'email')">
+            <span class="s-err" id="e-r-email"></span>
+          </div>
+          <div class="s-form-group">
+            <label class="s-label">Phone Number *</label>
+            <input type="tel" id="r-phone" class="s-input" placeholder="9840012345" maxlength="10"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'')" onblur="lv(this,'phone')">
+            <span class="s-err" id="e-r-phone"></span>
+          </div>
+          <div class="s-form-group">
+            <label class="s-label">Password *</label>
+            <div class="pwd-wrap">
+              <input type="password" id="r-pwd" class="s-input" placeholder="Min 8 characters" onblur="lv(this,'pwd')">
+              <button type="button" class="pwd-eye" onclick="togglePwd('r-pwd',this)"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="s-err" id="e-r-pwd"></span>
+          </div>
+          <button type="submit" class="sub-btn">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+
+      <div class="back-link"><i class="fa-solid fa-arrow-left" style="font-size:0.72rem"></i><a href="index.html">Back to Home</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+function pmsNav(e){if(e&&e.preventDefault)e.preventDefault();sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+var ham=document.getElementById('sHam'),mob=document.getElementById('sMobileMenu');
+ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+
+function switchTab(t){
+  document.querySelectorAll('.auth-tab').forEach(function(b,i){b.classList.toggle('active',i===(t==='login'?0:1));});
+  document.getElementById('form-login').classList.toggle('active',t==='login');
+  document.getElementById('form-register').classList.toggle('active',t==='register');
+}
+
+function togglePwd(id,btn){
+  var inp=document.getElementById(id);
+  var show=inp.type==='password';
+  inp.type=show?'text':'password';
+  btn.innerHTML=show?'<i class="fa-regular fa-eye-slash"></i>':'<i class="fa-regular fa-eye"></i>';
+}
+
+function lv(el,type){
+  var val=el.value.trim(),msg='';
+  var err=document.getElementById('e-'+el.id);
+  if(type==='name'){if(!val)msg='Required.';else if(val.length<2)msg='At least 2 characters.';}
+  else if(type==='email'){if(!val)msg='Email required.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))msg='Invalid email.';}
+  else if(type==='phone'){if(!val)msg='Phone required.';else if(!/^[6-9][0-9]{9}$/.test(val))msg='Invalid 10-digit number.';}
+  else if(type==='pwd'){if(!val)msg='Password required.';else if(val.length<8)msg='Min 8 characters.';}
+  if(err)err.textContent=msg;
+  el.classList.toggle('invalid',!!msg);el.classList.toggle('valid',!msg&&!!val);
+  return !msg;
+}
+
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ok=[lv(document.getElementById('l-email'),'email'),lv(document.getElementById('l-pwd'),'pwd')].every(Boolean);
+  if(ok){sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+});
+document.getElementById('registerForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var fields=[{id:'r-first',t:'name'},{id:'r-last',t:'name'},{id:'r-email',t:'email'},{id:'r-phone',t:'phone'},{id:'r-pwd',t:'pwd'}];
+  var ok=fields.map(function(f){return lv(document.getElementById(f.id),f.t);}).every(Boolean);
+  if(ok){sessionStorage.setItem('pms_ref',window.location.href);window.location.href='404page.html';}
+});
+</script>
+</body>
+</html>
